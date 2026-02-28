@@ -1,0 +1,10 @@
+{
+  "serverUrl": "http://localhost:3000",
+  "healthCheck": "/health",
+  "handlers": [
+    "getActiveValidators",
+    "getValidatorDetails",
+    "getDelegationInfo",
+    "calculateOptimalStaking"
+  ]
+}

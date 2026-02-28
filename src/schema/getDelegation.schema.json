@@ -1,0 +1,36 @@
+{
+  "name": "getDelegation",
+  "description": "Retrieve delegation information for a given NEAR account",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "accountId": { "type": "string", "description": "NEAR account ID to retrieve delegation info for" }
+    },
+    "required": ["accountId"],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "account_id": { "type": "string", "description": "The NEAR account ID being queried" },
+      "total_staked": { "type": "string", "description": "Total amount of NEAR tokens staked by the account" },
+      "unbonding": { "type": "string", "description": "Amount of NEAR tokens currently in unbonding period" },
+      "delegations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "validator_id": { "type": "string", "description": "The account ID of the validator" },
+            "stake": { "type": "string", "description": "Amount of NEAR tokens delegated to this validator" },
+            "apy": { "type": "number", "description": "Annual Percentage Yield for this validator" },
+            "commission": { "type": "number", "description": "Commission rate charged by the validator" }
+          },
+          "required": ["validator_id", "stake", "apy", "commission"]
+        },
+        "description": "List of validators this account is delegating to"
+      }
+    },
+    "required": ["account_id", "total_staked", "unbonding", "delegations"],
+    "additionalProperties": false
+  }
+}

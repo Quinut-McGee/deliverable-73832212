@@ -1,0 +1,83 @@
+{
+  "name": "getStakingRecommendations",
+  "description": "Get personalized staking recommendations based on user preferences and validator performance metrics",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 10,
+        "description": "Maximum number of recommendations to return"
+      },
+      "preferred_apy": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Preferred minimum APY (percentage)"
+      },
+      "max_commission": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Maximum allowed commission rate (percentage)"
+      },
+      "min_uptime": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Minimum required uptime percentage"
+      },
+      "risk_tolerance": {
+        "type": "string",
+        "enum": ["low", "medium", "high"],
+        "default": "medium",
+        "description": "User's risk tolerance level"
+      }
+    },
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "recommendations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "validator_id": { "type": "string", "description": "Account ID of the recommended validator" },
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Relevance score (0-100) based on alignment with user preferences"
+            },
+            "reason": {
+              "type": "string",
+              "description": "Explanation for why this validator is recommended"
+            },
+            "apy": { "type": "number", "description": "Annual Percentage Yield" },
+            "commission": { "type": "number", "description": "Commission rate" },
+            "uptime": { "type": "number", "description": "Uptime percentage" },
+            "total_stake": { "type": "string", "description": "Total stake in the validator" }
+          },
+          "required": ["validator_id", "score", "reason", "apy", "commission", "uptime", "total_stake"]
+        },
+        "description": "List of recommended validators sorted by score"
+      },
+      "summary": {
+        "type": "object",
+        "properties": {
+          "total_recommendations": { "type": "integer", "description": "Number of validators recommended" },
+          "average_apy": { "type": "number", "description": "Average APY of recommended validators" },
+          "average_commission": { "type": "number", "description": "Average commission rate of recommended validators" },
+          "median_uptime": { "type": "number", "description": "Median uptime of recommended validators" },
+          "risk_level": { "type": "string", "enum": ["low", "medium", "high"], "description": "Overall risk level of recommendations" }
+        },
+        "required": ["total_recommendations", "average_apy", "average_commission", "median_uptime", "risk_level"]
+      }
+    },
+    "required": ["recommendations", "summary"]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "getValidatorStats",
+  "description": "Fetch comprehensive statistics for all active NEAR validators",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "includeInactive": { "type": "boolean", "default": false },
+      "sortBy": { "type": "string", "enum": ["apy", "uptime", "stake", "commission"], "default": "apy" },
+      "order": { "type": "string", "enum": ["asc", "desc"], "default": "desc" },
+      "limit": { "type": "integer", "minimum": 1, "maximum": 100, "default": 20 }
+    },
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "validators": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "account_id": { "type": "string" },
+            "total_stake": { "type": "string" },
+            "active_stake": { "type": "string" },
+            "uptime": { "type": "number" },
+            "apy": { "type": "number" },
+            "commission": { "type": "number" },
+            "status": { "type": "string" },
+            "last_epoch_height": { "type": "integer" },
+            "is_active": { "type": "boolean" },
+            "delegator_count": { "type": "integer" }
+          },
+          "required": ["account_id", "total_stake", "uptime", "apy", "commission", "status"]
+        }
+      },
+      "pagination": {
+        "type": "object",
+        "properties": {
+          "total": { "type": "integer" },
+          "limit": { "type": "integer" },
+          "offset": { "type": "integer" },
+          "hasMore": { "type": "boolean" }
+        }
+      },
+      "metadata": {
+        "type": "object",
+        "properties": {
+          "timestamp": { "type": "string", "format": "date-time" },
+          "data_refreshed_at": { "type": "string", "format": "date-time" },
+          "total_active_validators": { "type": "integer" },
+          "average_apy": { "type": "number" },
+          "average_uptime": { "type": "number" },
+          "total_staked": { "type": "string" }
+        }
+      }
+    },
+    "required": ["validators", "pagination", "metadata"]
+  }
+}

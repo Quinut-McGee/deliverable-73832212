@@ -1,0 +1,135 @@
+{
+  "name": "mcp-near-validator-stats",
+  "version": "1.0.0",
+  "description": "MCP Server for NEAR Validator Stats & Staking Insights",
+  "serverUrl": "http://localhost:3000",
+  "healthCheck": "/health",
+  "handlers": [
+    {
+      "name": "getActiveValidators",
+      "description": "Fetch all active validators with their current statistics",
+      "method": "GET",
+      "path": "/validators",
+      "inputSchema": {},
+      "outputSchema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "account_id": { "type": "string" },
+            "stake": { "type": "string" },
+            "uptime": { "type": "number" },
+            "apy": { "type": "number" },
+            "commission": { "type": "number" },
+            "status": { "type": "string" }
+          }
+        }
+      }
+    },
+    {
+      "name": "getValidatorDetails",
+      "description": "Get detailed performance and staking information for a specific validator",
+      "method": "GET",
+      "path": "/validators/:accountId",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": { "type": "string" }
+        },
+        "required": ["accountId"]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "account_id": { "type": "string" },
+          "total_stake": { "type": "string" },
+          "active_stake": { "type": "string" },
+          "uptime": { "type": "number" },
+          "apy": { "type": "number" },
+          "commission": { "type": "number" },
+          "last_epoch_height": { "type": "integer" },
+          "delegators": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "account_id": { "type": "string" },
+                "stake": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "getDelegationInfo",
+      "description": "Retrieve delegation statistics for a given NEAR account",
+      "method": "GET",
+      "path": "/delegation/:accountId",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": { "type": "string" }
+        },
+        "required": ["accountId"]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "account_id": { "type": "string" },
+          "total_staked": { "type": "string" },
+          "active_validators": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "validator_id": { "type": "string" },
+                "stake": { "type": "string" },
+                "apy": { "type": "number" },
+                "commission": { "type": "number" }
+              }
+            }
+          },
+          "estimated_apy": { "type": "number" }
+        }
+      }
+    },
+    {
+      "name": "calculateOptimalStaking",
+      "description": "Calculate optimal staking strategy based on user preferences and validator metrics",
+      "method": "POST",
+      "path": "/stake/strategy",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "preferred_apy": { "type": "number" },
+          "max_commission": { "type": "number" },
+          "min_uptime": { "type": "number" },
+          "max_delegation": { "type": "number" },
+          "risk_tolerance": { "type": "string", "enum": ["low", "medium", "high"] }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "recommended_validators": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "validator_id": { "type": "string" },
+                "apy": { "type": "number" },
+                "commission": { "type": "number" },
+                "uptime": { "type": "number" },
+                "risk_score": { "type": "number" }
+              }
+            }
+          },
+          "total_stake": { "type": "string" },
+          "estimated_apy": { "type": "number" },
+          "risk_level": { "type": "string" }
+        }
+      }
+    }
+  ]
+}
